@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0a0d10">
+  <meta name="description" content="贪吃蛇 · 生存大逃杀 手机重制版：触屏摇杆、AI 野蛇、缩圈，还可以开房间和好友 1v1 实时联机。">
+  <title>贪吃蛇 · 生存大逃杀｜手机重制版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312161b'/%3E%3Cpath d='M17 43c0-15 11-25 26-22 9 2 11 13 4 18-8 5-17-1-14-8' fill='none' stroke='%2365eab0' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='39' cy='28' r='2.4' fill='%23090d10'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- 首页 -->
+  <section id="menuScreen" class="screen menu-screen">
+    <div class="menu-wrap">
+      <header class="menu-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M9 27c0-10 8-17 17-15 6 1 8 9 3 12-5 4-11-1-9-5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="25" cy="17" r="1.7" fill="#0b1013"/></svg>
+          </span>
+          <span><b>SNAKE ARENA</b><small>手机重制版</small></span>
+        </div>
+        <div class="menu-top-actions">
+          <button class="icon-btn" id="btnSound" type="button" aria-label="切换音效" title="音效开关">♪</button>
+          <button class="icon-btn" id="btnRulesTop" type="button" aria-label="玩法说明" title="玩法说明">?</button>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>ORIGINAL SNAKE · MOBILE REMAKE</p>
+          <h1>贪吃蛇<span class="hero-sub">生存大逃杀</span></h1>
+          <p class="hero-desc">滑进霓虹竞技场。吃豆、变长、缩圈——最后一条活着的蛇，才是赢家。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-hero" id="btnSingle" type="button">
+              <span class="btn-ico">▶</span>
+              <span><b>单人生存</b><small>4 条 AI 野蛇 · 缩圈</small></span>
+            </button>
+            <button class="btn btn-online btn-hero" id="btnOnline" type="button">
+              <span class="btn-ico">⌁</span>
+              <span><b>双人联机</b><small>开房间 · 1v1 实时对战</small></span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <svg class="snake-art" viewBox="0 0 340 340">
+            <defs>
+              <linearGradient id="snakeGrad" x1="60" y1="280" x2="270" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="var(--skin-deep, #1d7c67)"/>
+                <stop offset=".52" stop-color="var(--skin-main, #65eab0)"/>
+                <stop offset="1" stop-color="var(--skin-light, #f4ffbb)"/>
+              </linearGradient>
+              <radialGradient id="artGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="var(--skin-main, #65eab0)" stop-opacity=".28"/>
+                <stop offset="1" stop-color="var(--skin-main, #65eab0)" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="170" cy="170" r="155" fill="url(#artGlow)"/>
+            <circle cx="170" cy="170" r="135" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.5" stroke-dasharray="2 9"/>
+            <circle cx="170" cy="170" r="106" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+            <path d="M62 258 C56 180 107 98 183 88 C247 79 298 132 284 194 C273 246 220 275 178 246 C136 217 143 164 180 151 C213 140 239 170 222 196 C211 213 188 207 190 189"
+                  fill="none" stroke="#070b0d" stroke-width="46" stroke-linecap="round" opacity=".6"/>
+            <path d="M62 258 C56 180 107 98 183 88 C247 79 298 132 284 194 C273 246 220 275 178 246 C136 217 143 164 180 151 C213 140 239 170 222 196 C211 213 188 207 190 189"
+                  fill="none" stroke="url(#snakeGrad)" stroke-width="38" stroke-linecap="round"/>
+            <path d="M68 250 C64 178 112 104 182 96 C244 87 288 136 277 190 C268 233 220 260 183 235 C149 212 154 170 181 160"
+                  fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8" stroke-linecap="round"/>
+            <g transform="translate(190 190) rotate(42)">
+              <circle r="27" fill="url(#snakeGrad)" stroke="#061511" stroke-width="5"/>
+              <ellipse cx="8" cy="-11" rx="6.5" ry="8.5" fill="#fff"/>
+              <ellipse cx="8" cy="11" rx="6.5" ry="8.5" fill="#fff"/>
+              <circle cx="11" cy="-10" r="3.3" fill="#07110d"/>
+              <circle cx="11" cy="10" r="3.3" fill="#07110d"/>
+              <path d="M24 1 l11 5 m-11 -5 l11 -4" stroke="#ff4a62" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="art-orb art-orb--a"><circle r="12" fill="#ff5d75"/><circle r="6" cy="-8" fill="#86efac"/><circle cx="-3" cy="-2" r="2.2" fill="#fff" opacity=".55"/></g>
+            <g class="art-orb art-orb--b"><path d="M0-13 3-4 13-4 5 2 8 12 0 6-8 12-5 2-13-4-3-4Z" fill="#ffd166"/></g>
+            <g class="art-orb art-orb--c"><rect x="-8" y="-8" width="16" height="16" rx="4" fill="#62d8ff" transform="rotate(45)"/></g>
+            <g class="art-orb art-orb--d"><circle r="9" fill="#c18cff"/><circle r="4" fill="#fff" opacity=".35"/></g>
+            <g transform="translate(48 224) rotate(-31)">
+              <rect x="-40" y="-14" width="80" height="28" rx="14" fill="rgba(8,13,16,.82)" stroke="rgba(255,255,255,.16)"/>
+              <circle cx="-26" cy="0" r="3" fill="#65eab0"/>
+              <text x="-17" y="4.5" font-size="11" font-weight="700" fill="#e9f0eb">SURVIVE</text>
+            </g>
+          </svg>
+          <div class="art-chip art-chip-a">+10 <span>吃豆变长</span></div>
+          <div class="art-chip art-chip-b">SHRINK <span>安全圈</span></div>
+        </div>
+      </section>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-n">01</span>
+          <h3>触屏 / 键鼠</h3>
+          <p>左摇杆或拖动画布转向，电脑用 WASD / 方向键。</p>
+        </article>
+        <article class="feature">
+          <span class="feature-n">02</span>
+          <h3>生存大逃杀</h3>
+          <p>4 条 AI 野蛇，吃豆变长；约 15 秒后安全圈开始缩小。</p>
+        </article>
+        <article class="feature">
+          <span class="feature-n">03</span>
+          <h3>双人房间对战</h3>
+          <p>开房发码，两台手机实时 1v1；同一局域网、不同网络都行。</p>
+        </article>
+      </div>
+
+      <div class="menu-lower">
+        <div class="skin-card">
+          <div>
+            <span class="micro-label">CHOOSE YOUR SNAKE</span>
+            <b id="skinName">翡翠</b>
+          </div>
+          <div class="skin-picker" id="skinPicker" role="group" aria-label="选择皮肤"></div>
+        </div>
+        <div class="record-card">
+          <div><span class="micro-label">最高分</span><b id="bestScore">0</b></div>
+          <div><span class="micro-label">最长存活</span><b id="bestTime">0s</b></div>
+        </div>
+      </div>
+
+      <footer class="menu-foot">
+        <span>手机重制版 · 原 SnakeGame 仓库与 Release 保持不变 · <a href="https://github.com/Banch101/SnakeGame" target="_blank" rel="noopener">原版仓库 ↗</a></span>
+        <button class="text-button" id="btnRulesBottom" type="button">玩法说明 →</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 双人联机大厅 -->
+  <section id="lobbyScreen" class="screen sub-screen" hidden>
+    <div class="sub-wrap">
+      <header class="sub-top">
+        <button class="icon-btn" id="btnLobbyBack" type="button" aria-label="返回首页">←</button>
+        <div class="brand brand--small">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 27c0-10 8-17 17-15 6 1 8 9 3 12-5 4-11-1-9-5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
+          <span><b>SNAKE ARENA</b><small>ONLINE DUEL</small></span>
+        </div>
+        <span class="top-tag">实时联机</span>
+      </header>
+
+      <div class="lobby-intro">
+        <p class="eyebrow"><span></span>ONLINE DUEL · 1 V 1</p>
+        <h2>双人联机<br><span>来一局真人对决。</span></h2>
+        <p>开一间房，把房间码或邀请链接发给朋友。两台手机进入同一个霓虹竞技场，最后活着的蛇获胜。</p>
+      </div>
+
+      <div class="lobby-card">
+        <div class="lobby-tabs" role="tablist">
+          <button class="lobby-tab is-active" id="tabCreate" type="button">开一间房</button>
+          <button class="lobby-tab" id="tabJoin" type="button">输入房间码</button>
+        </div>
+
+        <div id="lobbyCreatePanel" class="lobby-panel">
+          <div class="mini-info">
+            <span class="mini-orb"></span>
+            <p>生成 4 位房间码，复制邀请链接发给朋友。你的设备是房主；页面开着，房间就一直有效。</p>
+          </div>
+          <button class="btn btn-primary btn-wide" id="btnCreateRoom" type="button">生成房间码 →</button>
+          <p class="field-hint">建议把两台手机都连接到网络，再开始游戏。</p>
+        </div>
+
+        <div id="lobbyJoinPanel" class="lobby-panel" hidden>
+          <label for="roomCodeInput">输入 4 位房间码</label>
+          <input id="roomCodeInput" class="room-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例如 K7QX">
+          <button class="btn btn-primary btn-wide" id="btnJoinRoom" type="button">用房间码加入 →</button>
+          <p class="field-hint">从朋友分享的链接打开时，房间码会自动填好。</p>
+        </div>
+
+        <div id="lobbyWaitingPanel" class="lobby-waiting" hidden>
+          <span class="micro-label" id="lobbyWaitEyebrow">ROOM CREATED</span>
+          <div id="roomCodeBig" class="room-code-big">ABCD</div>
+          <div class="lobby-wait-actions">
+            <button class="btn btn-primary btn-small" id="btnCopyInvite" type="button">复制邀请链接</button>
+            <button class="btn btn-outline btn-small" id="btnCopyCode" type="button">复制房间码</button>
+          </div>
+          <p class="wait-status" id="lobbyWaitStatus"><span class="pulse-dot"></span>正在连接房间……</p>
+          <p class="lobby-wait-note" id="lobbyWaitNote">把链接发给好友；他打开后点“双人联机 → 加入”就能进来。</p>
+          <button class="text-button" id="btnCancelWait" type="button">取消，返回首页</button>
+        </div>
+
+        <p class="lobby-status" id="lobbyStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="online-steps">
+        <div><b>1</b><span>房主生成房间码</span></div>
+        <span class="step-line"></span>
+        <div><b>2</b><span>好友输入同一房间码</span></div>
+        <span class="step-line"></span>
+        <div><b>3</b><span>两台手机实时对战</span></div>
+      </div>
+
+      <p class="lobby-foot-note">房间消息通过公共 MQTT 中继转发，仅用于游戏状态同步；房间码由你随机生成。</p>
+    </div>
+  </section>
+
+  <!-- 游戏画面（单人和联机共用） -->
+  <section id="gameScreen" class="screen game-screen" hidden>
+    <div class="game-wrap">
+      <header class="game-top">
+        <button class="top-back" id="btnExitGame" type="button">← <span>首页</span></button>
+        <div class="game-mode" id="gameModeLabel">单人生存 · 大逃杀</div>
+        <button class="top-pause" id="btnPauseGame" type="button">Ⅱ 暂停</button>
+      </header>
+
+      <div class="hud" id="gameHud">
+        <div class="hud-item"><span>得分</span><b id="hudScore">0</b></div>
+        <div class="hud-item"><span>长度</span><b id="hudLen">0</b></div>
+        <div class="hud-item"><span id="hudAuxLabel">剩蛇</span><b id="hudAux">5</b></div>
+        <div class="hud-item"><span>存活</span><b id="hudTime">0s</b></div>
+      </div>
+      <div class="duel-strip" id="duelStrip" hidden>
+        <span class="duel-side duel-you"><i>你</i><b id="hudDuelMe">0</b></span>
+        <span class="duel-vs">VS</span>
+        <span class="duel-side duel-them"><b id="hudDuelThem">0</b><i>对手</i></span>
+      </div>
+
+      <div class="stage" id="gameStage">
+        <canvas id="gameCanvas" aria-label="贪吃蛇游戏画面"></canvas>
+        <div class="countdown-big" id="countdownBig" hidden>3</div>
+        <div class="game-overlay" id="gameOverlay" hidden>
+          <div class="game-overlay-card">
+            <p class="micro-label" id="ovEyebrow">SURVIVAL OVER</p>
+            <h2 id="ovTitle">被淘汰了</h2>
+            <p id="ovDesc"></p>
+            <div class="overlay-stats" id="ovStats"></div>
+            <div class="overlay-actions" id="ovActions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-controls" id="gameControls">
+        <div class="joystick-wrap">
+          <div class="joystick" id="joystick" aria-label="移动摇杆">
+            <div class="joy-ring"></div>
+            <div class="joy-knob" id="joyKnob"></div>
+          </div>
+          <span class="joy-caption">拖动转向</span>
+        </div>
+        <div class="control-copy">
+          <p id="controlTip">吃豆变长，别撞上其它蛇和红圈。</p>
+          <p class="keys-tip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 也能转向</p>
+          <p class="online-tip" id="onlineTip" hidden>联机同步中 · 请保持页面在前台</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 玩法说明 -->
+  <div class="modal" id="rulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="btnRulesClose" type="button" aria-label="关闭玩法说明">×</button>
+      <p class="eyebrow"><span></span>HOW TO PLAY</p>
+      <h2 id="rulesTitle">怎么成为最后一条蛇？</h2>
+      <div class="rules-list">
+        <div><b>操控</b><p>手机：拖左下角摇杆，或直接在画布上拖动转向。电脑：WASD / 方向键；<kbd>P</kbd> 暂停。</p></div>
+        <div><b>吃豆</b><p>红果 +10、金果 +30、蓝晶 +15、紫晶 +20。吃得越多，分数越高，蛇身越长。</p></div>
+        <div><b>淘汰</b><p>蛇头碰到其他蛇的身体、蛇头，或超出红色安全圈，就出局。自己蹭到自己不算。</p></div>
+        <div><b>缩圈</b><p>开局约 15 秒后安全圈开始收缩；圈外就是淘汰区。</p></div>
+        <div><b>单人生存</b><p>和 4 条 AI 野蛇同场，最后一条活着的蛇获胜；你被淘汰后本局结束并结算排名。</p></div>
+        <div><b>双人联机</b><p>房主点“开一间房”，把房间码或邀请链接发给好友；好友加入后自动开始。1v1，最后活着的一方获胜。房主可点“再来一局”。</p></div>
+        <div><b>原版彩蛋</b><p>原版的双人键盘模式（P1 WASD + Q 开火 / P2 方向键 + L 开火）这次变成了两台手机的联网对决；原 SnakeGame 仓库没有改动。</p></div>
+      </div>
+      <button class="btn btn-primary btn-wide" id="btnRulesOk" type="button">懂了，去滑一圈</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/mqtt.min.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
